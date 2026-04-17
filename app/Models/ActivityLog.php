@@ -18,12 +18,12 @@ class ActivityLog extends Model
     {
         $user = auth()->user();
         self::create([
-            'user_id'    => $user?->id,
-            'username'   => $user?->username ?? 'System',
-            'module'     => $module,
-            'action'     => $action,
-            'details'    => $details,
-            'ip_address' => request()->ip(),
+            'user_id'    => auth()->id(),
+        'username'   => auth()->user()->username ?? 'System',
+        'module'     => $module,
+        'action'     => $action,
+        'details'    => $details,
+        'ip_address' => request()->ip() ?? '127.0.0.1',
         ]);
     }
 }
