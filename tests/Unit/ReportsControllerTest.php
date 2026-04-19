@@ -4,6 +4,7 @@ use Tests\TestCase;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use App\Models\User;
 use App\Models\InventoryItem;
+
 class ReportsControllerTest extends TestCase
 {
     use RefreshDatabase;

@@ -156,7 +156,7 @@
             $key = number_format($yieldKg, 2, '.', '');
 
             if (isset($map[$key])) {
-                return $map[$key];
+                return $map[$key]; 
             }
 
             return 0;

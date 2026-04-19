@@ -12,10 +12,18 @@ class InventoryController extends Controller
 {
     $date = $request->get('date', now()->toDateString());
     $selectedDate = \Carbon\Carbon::parse($date);
+    $search = $request->get('search');
 
    $items = InventoryItem::with(['updatedBy', 'movements'])
         ->where('is_archived', false)
         ->where('category', 'Raw Materials')
+        ->when($search, function($q) use ($search) { 
+        $q->where(function($q2) use ($search) {
+            $q2->where('product_name', 'like', "%{$search}%")
+               ->orWhere('category', 'like', "%{$search}%")
+               ->orWhere('unit', 'like', "%{$search}%");
+                });
+    })
         ->get()
         ->each(function ($item) {
             $computed = $item->computedQuantity();
@@ -90,7 +98,8 @@ class InventoryController extends Controller
         'date',
         'inboundMovements', 'outboundMovements',
         'allInboundMovements', 'allOutboundMovements',
-        'restockData'
+        'restockData',
+        'search'    
     ));
 }
 
@@ -212,4 +221,7 @@ class InventoryController extends Controller
         return back()->with('success', 'Item permanently deleted.');
     }
 }
+
+
+
 
